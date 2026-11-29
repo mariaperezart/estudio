@@ -607,6 +607,6 @@ img[src$="/obras/umbral/escala.jpg"] {
 }
 
 /* Balance RGB individual, sin sepia. */
-img[src$="/retrato/gabriela-frontal.jpg"] { filter: url("../img/retrato-balance.svg?v=2#frontal"); }
-img[src$="/retrato/gabriela-estudio.jpg"] { filter: url("../img/retrato-balance.svg?v=2#pincel"); }
-img[src$="/estudio/contacto-con-la-obra.jpg"] { filter: url("../img/retrato-balance.svg?v=2#proceso"); }
+img[src$="/retrato/gabriela-frontal.jpg"] { filter: url("../img/retrato-balance.svg?v=3#frontal"); }
+img[src$="/retrato/gabriela-estudio.jpg"] { filter: url("../img/retrato-balance.svg?v=3#pincel"); }
+img[src$="/estudio/contacto-con-la-obra.jpg"] { filter: url("../img/retrato-balance.svg?v=3#proceso"); }
