@@ -590,3 +590,18 @@ img[src$="/estudio/contacto-con-la-obra.jpg"] {
 img[src$="/obras/umbral/escala.jpg"] {
   filter: brightness(1.12) contrast(.94) saturate(.94);
 }
+
+/* Serie fotográfica: equilibrar exposición y dominante de cada toma.
+   Corrección de presentación, no sustitución de los originales. */
+img[src$="/retrato/gabriela-frontal.jpg"] {
+  filter: brightness(1.055) contrast(.91) saturate(.88) sepia(.045);
+}
+img[src$="/retrato/gabriela-estudio.jpg"] {
+  filter: brightness(1.17) contrast(.88) saturate(.89) sepia(.065);
+}
+img[src$="/estudio/contacto-con-la-obra.jpg"] {
+  filter: brightness(1.27) contrast(.88) saturate(.93) sepia(.09);
+}
+img[src$="/obras/umbral/escala.jpg"] {
+  filter: brightness(1.13) contrast(.91) saturate(.91) sepia(.055);
+}
