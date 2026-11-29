@@ -530,3 +530,25 @@ img[src$="/estudio/contacto-con-la-obra.jpg"] {
 img[src$="/obras/umbral/escala.jpg"] {
   filter: url("../img/luz-retratos.svg#escala") saturate(.88);
 }
+
+/* UX: navegación visible, ritmo adaptable y objetivos táctiles. */
+.masthead__nav a { display: inline-flex; align-items: center; min-height: 44px; font-size: .875rem; }
+.masthead__nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: .35em; }
+.masthead__name { display: inline-flex; align-items: center; min-height: 44px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+.home-series__links .link, .home-actions .link { display: inline-flex; align-items: center; min-height: 44px; border-bottom: 0; text-decoration: underline; text-underline-offset: .3em; }
+.home-work:focus-visible { outline-offset: 6px; }
+.home-actions { display: flex; flex-wrap: wrap; gap: .5rem 2rem; }
+@media (max-width: 46rem) {
+  :root { --gutter: clamp(1rem, 5vw, 1.5rem); --s5: 2.5rem; --s6: 3.5rem; --s7: 4rem; }
+  .masthead { padding: .75rem 0 1.25rem; }
+  .masthead__inner { display: block; }
+  .masthead__toggle { display: none; }
+  .masthead__nav, .masthead__nav.is-open { display: flex; flex-direction: row; flex-wrap: wrap; gap: 0 1.25rem; padding: 0; }
+  .masthead__inner nav { margin-top: .25rem; border-bottom: 1px solid var(--rule); }
+  .home-series { margin-top: 0; margin-bottom: 1.25rem; }
+  .home-series__links { gap: 0 1.25rem; margin-bottom: 0; }
+  .caption { margin-top: .65rem; }
+  .foot__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
+  .foot li a { display: inline-flex; align-items: center; min-height: 44px; }
+}
