@@ -552,3 +552,26 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-o
   .foot__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
   .foot li a { display: inline-flex; align-items: center; min-height: 44px; }
 }
+
+/* Identidad editorial: marfil, carbón y acentos de óxido.
+   Las reproducciones conservan su fondo blanco de referencia. */
+:root {
+  --paper: #F4F1EB;
+  --ink: #232323;
+  --muted: #625B54;
+  --rule: #D4CCC1;
+  --accent: #863F35;
+  --editorial: Georgia, 'Times New Roman', serif;
+}
+.masthead__name { font-family: var(--editorial); font-size: clamp(1.35rem, 2.2vw, 1.8rem); letter-spacing: -.025em; }
+main h1, main h2 { font-family: var(--editorial); letter-spacing: -.025em; }
+main h1 { font-size: clamp(1.8rem, 3vw, 2.65rem); }
+main h2 { font-size: clamp(1.35rem, 2vw, 1.85rem); }
+.home-series h2 { font-size: clamp(1.8rem, 3vw, 2.6rem); }
+.label { color: var(--accent); }
+.masthead__nav a[aria-current], .masthead__nav a:hover { color: var(--accent); }
+.link:hover, .home-actions .link:hover { color: var(--accent); }
+.plate img, .work img { background: #fff; }
+.home-series__identity { font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-bottom: .6rem; }
+.home-series__links { margin-top: .75rem; }
+@media print { body { background: #fff; } }
