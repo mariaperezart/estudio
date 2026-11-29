@@ -610,3 +610,25 @@ img[src$="/obras/umbral/escala.jpg"] {
 img[src$="/retrato/gabriela-frontal.jpg"] { filter: url("../img/retrato-balance.svg?v=3#frontal"); }
 img[src$="/retrato/gabriela-estudio.jpg"] { filter: url("../img/retrato-balance.svg?v=3#pincel"); }
 img[src$="/estudio/contacto-con-la-obra.jpg"] { filter: url("../img/retrato-balance.svg?v=3#proceso"); }
+
+/* Mobile editorial refinement */
+.masthead__inner nav { min-width: 0; }
+.masthead__nav { flex-wrap: wrap; column-gap: clamp(.65rem,1.5vw,1.5rem); row-gap: 0; }
+.works > *, .pair > *, .specs dd { min-width: 0; }
+.prose a { overflow-wrap: anywhere; }
+@media (max-width: 46rem) {
+  .masthead__nav, .masthead__nav.is-open { gap: 0 .85rem; }
+  .masthead__nav a { font-size: .8125rem; min-height: 44px; }
+  .masthead__name { font-size: 1.65rem; }
+  section { padding: 2.5rem 0; }
+  .section-tight { padding: 1.5rem 0; }
+  .sequence > * + * { margin-top: 2rem; }
+  .home-work-next { margin-top: 2.25rem; }
+  .works, .works--pair, .pair { gap: 2rem; }
+  .foot { margin-top: 2.5rem; padding: 2rem 0; }
+  .foot__grid { margin-bottom: 1.5rem; }
+  .caption, .work__meta { font-size: .875rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
