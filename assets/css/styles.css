@@ -575,3 +575,18 @@ main h2 { font-size: clamp(1.35rem, 2vw, 1.85rem); }
 .home-series__identity { font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-bottom: .6rem; }
 .home-series__links { margin-top: .75rem; }
 @media print { body { background: #fff; } }
+
+/* Retratos documentales: corrección tonal moderada sobre las fotografías originales.
+   Sin reconstrucción generativa ni alteración de rasgos o composición. */
+img[src$="/retrato/gabriela-frontal.jpg"] {
+  filter: brightness(1.09) contrast(.94) saturate(.91);
+}
+img[src$="/retrato/gabriela-estudio.jpg"] {
+  filter: brightness(1.16) contrast(.91) saturate(.92);
+}
+img[src$="/estudio/contacto-con-la-obra.jpg"] {
+  filter: brightness(1.23) contrast(.92) saturate(.94);
+}
+img[src$="/obras/umbral/escala.jpg"] {
+  filter: brightness(1.12) contrast(.94) saturate(.94);
+}
