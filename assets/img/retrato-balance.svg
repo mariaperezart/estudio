@@ -1,17 +1,29 @@
 <svg xmlns="http://www.w3.org/2000/svg">
 <filter id="frontal" color-interpolation-filters="sRGB">
-<feComponentTransfer><feFuncR type="linear" slope="0.98"/><feFuncG type="linear" slope="1"/><feFuncB type="linear" slope="1.025"/></feComponentTransfer>
-<feComponentTransfer><feFuncR type="table" tableValues="0 .13 .27 .43 .59 .74 .86 .94 1"/><feFuncG type="table" tableValues="0 .13 .27 .43 .59 .74 .86 .94 1"/><feFuncB type="table" tableValues="0 .13 .27 .43 .59 .74 .86 .94 1"/></feComponentTransfer>
-<feColorMatrix type="saturate" values=".96"/>
+<feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  -1 2 -1 0 0" result="green"/>
+<feComposite in="SourceGraphic" in2="green" operator="arithmetic" k1="0" k2="1" k3="0" k4="0" result="original"/>
+<feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  1.1 1.1 1.1 0 -1.15" result="lightMask"/>
+<feComponentTransfer in="lightMask" result="mask"><feFuncA type="linear" slope="0.22"/></feComponentTransfer>
+<feFlood flood-color="#f2f1ef" result="white"/>
+<feComposite in="white" in2="mask" operator="in" result="fill"/>
+<feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="fill"/></feMerge>
 </filter>
 <filter id="pincel" color-interpolation-filters="sRGB">
-<feComponentTransfer><feFuncR type="linear" slope="1.015"/><feFuncG type="linear" slope="0.985"/><feFuncB type="linear" slope="1.025"/></feComponentTransfer>
-<feComponentTransfer><feFuncR type="table" tableValues="0 .14 .30 .49 .68 .83 .93 .98 1"/><feFuncG type="table" tableValues="0 .14 .30 .49 .68 .83 .93 .98 1"/><feFuncB type="table" tableValues="0 .14 .30 .49 .68 .83 .93 .98 1"/></feComponentTransfer>
-<feColorMatrix type="saturate" values=".96"/>
+<feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  -1 2 -1 0 0" result="green"/>
+<feComposite in="SourceGraphic" in2="green" operator="arithmetic" k1="0" k2="1" k3="0" k4="0" result="original"/>
+<feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  1.1 1.1 1.1 0 -1.15" result="lightMask"/>
+<feComponentTransfer in="lightMask" result="mask"><feFuncA type="linear" slope="0.22"/></feComponentTransfer>
+<feFlood flood-color="#f2f1ef" result="white"/>
+<feComposite in="white" in2="mask" operator="in" result="fill"/>
+<feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="fill"/></feMerge>
 </filter>
 <filter id="proceso" color-interpolation-filters="sRGB">
-<feComponentTransfer><feFuncR type="linear" slope="1.025"/><feFuncG type="linear" slope="0.98"/><feFuncB type="linear" slope="1.025"/></feComponentTransfer>
-<feComponentTransfer><feFuncR type="table" tableValues="0 .15 .33 .54 .74 .87 .95 .99 1"/><feFuncG type="table" tableValues="0 .15 .33 .54 .74 .87 .95 .99 1"/><feFuncB type="table" tableValues="0 .15 .33 .54 .74 .87 .95 .99 1"/></feComponentTransfer>
-<feColorMatrix type="saturate" values=".96"/>
+<feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  -1 2 -1 0 0" result="green"/>
+<feComposite in="SourceGraphic" in2="green" operator="arithmetic" k1="0" k2="1" k3="0" k4="0" result="original"/>
+<feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  1.1 1.1 1.1 0 -1.15" result="lightMask"/>
+<feComponentTransfer in="lightMask" result="mask"><feFuncA type="linear" slope="0.35"/></feComponentTransfer>
+<feFlood flood-color="#f2f1ef" result="white"/>
+<feComposite in="white" in2="mask" operator="in" result="fill"/>
+<feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="fill"/></feMerge>
 </filter>
 </svg>
