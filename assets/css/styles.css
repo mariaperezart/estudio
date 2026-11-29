@@ -605,3 +605,8 @@ img[src$="/estudio/contacto-con-la-obra.jpg"] {
 img[src$="/obras/umbral/escala.jpg"] {
   filter: brightness(1.13) contrast(.91) saturate(.91) sepia(.055);
 }
+
+/* Balance RGB individual, sin sepia. */
+img[src$="/retrato/gabriela-frontal.jpg"] { filter: url("../img/retrato-balance.svg#frontal"); }
+img[src$="/retrato/gabriela-estudio.jpg"] { filter: url("../img/retrato-balance.svg#pincel"); }
+img[src$="/estudio/contacto-con-la-obra.jpg"] { filter: url("../img/retrato-balance.svg#proceso"); }
