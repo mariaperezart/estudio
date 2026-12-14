@@ -54,3 +54,31 @@ document.addEventListener('DOMContentLoaded',()=>{
  });
  });
 });
+
+/* Instagram-style temporary pinch on the artwork itself, without page zoom. */
+document.addEventListener('DOMContentLoaded',()=>{
+ document.querySelectorAll('img[src*="/obras/"], .plate img, .sequence figure img, .work img').forEach(img=>{
+  img.style.touchAction='pan-y';
+  let state=null, overlay=null, suppressUntil=0;
+  const mid=t=>({x:(t[0].clientX+t[1].clientX)/2,y:(t[0].clientY+t[1].clientY)/2});
+  const dist=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);
+  const end=()=>{if(!state)return;state=null;overlay?.remove();overlay=null;suppressUntil=performance.now()+350;};
+  img.addEventListener('touchstart',e=>{
+   if(e.touches.length!==2)return;
+   e.preventDefault();
+   const rect=img.getBoundingClientRect(), m=mid(e.touches);
+   state={m,d:Math.max(1,dist(e.touches)),rect};
+   overlay=img.cloneNode(false);overlay.removeAttribute('id');overlay.removeAttribute('loading');overlay.src=img.currentSrc||img.src;overlay.setAttribute('aria-hidden','true');
+   Object.assign(overlay.style,{position:'fixed',left:rect.left+'px',top:rect.top+'px',width:rect.width+'px',height:rect.height+'px',maxWidth:'none',margin:'0',zIndex:'2147483647',pointerEvents:'none',transformOrigin:(m.x-rect.left)+'px '+(m.y-rect.top)+'px',willChange:'transform',filter:getComputedStyle(img).filter});
+   document.body.append(overlay);
+  },{passive:false});
+  img.addEventListener('touchmove',e=>{
+   if(!state||e.touches.length!==2)return;
+   e.preventDefault();const m=mid(e.touches),s=Math.max(1,Math.min(5,dist(e.touches)/state.d));
+   overlay.style.transform='translate3d('+(m.x-state.m.x)+'px,'+(m.y-state.m.y)+'px,0) scale('+s+')';
+  },{passive:false});
+  img.addEventListener('touchend',e=>{if(e.touches.length<2)end();});
+  img.addEventListener('touchcancel',end);
+  img.addEventListener('click',e=>{if(performance.now()<suppressUntil){e.preventDefault();e.stopPropagation();}},true);
+ });
+});
