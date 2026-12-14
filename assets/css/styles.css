@@ -1,6 +1,6 @@
 /* Gabriela Pérez — sistema de diseño
    Principio rector: la interfaz desaparece. La obra es lo único que compite por la
-   atención. Sin sombras, sin degradados, sin tarjetas, sin radios, sin animación.
+   atención. Sin sombras decorativas, sin degradados, sin tarjetas ni radios. Movimiento solo funcional.
    La jerarquía se construye con espacio y con escala de imagen, no con color ni peso. */
 
 /* Inter autoalojada (SIL Open Font License — ver assets/fonts/LICENSE-inter.txt).
@@ -384,7 +384,7 @@ form { max-width: var(--measure); }
 
 .field input:focus,
 .field textarea:focus,
-.field select:focus { outline: none; border-bottom-color: var(--ink); }
+.field select:focus { border-bottom-color: var(--ink); }
 
 .field textarea { resize: vertical; min-height: 8rem; }
 
@@ -594,3 +594,32 @@ img[src$="/estudio/contacto-con-la-obra.jpg"] { filter: url("../img/retrato-bala
 }
 
 .masthead__nav { display:flex; flex-wrap:wrap; }
+
+/* Pulido editorial: conservar la obra y el sistema de marca. */
+body { min-height: 100vh; min-height: 100svh; overflow-wrap: break-word; }
+.wrap, .masthead__inner, .masthead__nav li, .foot__grid > *, .index a > * { min-width: 0; }
+.works { grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); }
+.works--pair, .pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.foot__grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); }
+.label, .home-series__identity, .specs dt, .index__year, .field label, .foot h2, .foot__base { font-size: .875rem; letter-spacing: .045em; }
+.caption, .work__meta, .index__note, .small, .foot a, .masthead__nav a { font-size: .9375rem; }
+.link, button[type="submit"] { font-size: .9375rem; }
+.home-series__links .link, .home-actions .link { max-width: 100%; }
+.home-series__links, .home-actions { align-items: baseline; gap: .25rem var(--s3); }
+.masthead__nav a[aria-current] { text-decoration: underline; text-underline-offset: .35em; }
+.link, .masthead__nav a, .foot a { transition: color 160ms ease-out, text-decoration-color 160ms ease-out; }
+:where(a, button, input, textarea, select, summary):focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+.field :is(input, textarea, select):focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.prose a:not(.link), .prose-wide a:not(.link) { text-decoration-color: currentColor; }
+blockquote { margin-inline: 0; max-width: var(--measure); }
+blockquote p { hanging-punctuation: first last; }
+code, pre, kbd, samp { font-variant-numeric: slashed-zero; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+iframe, video, svg { max-width: 100%; }
+@media (max-width: 46rem) {
+  .works, .works--pair, .pair { grid-template-columns: minmax(0, 1fr); }
+  .masthead__nav a { font-size: .9375rem; }
+  .foot__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 22rem) { .foot__grid { grid-template-columns: minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) { .link, .masthead__nav a, .foot a { transition: none; } }
